@@ -70,15 +70,30 @@
             color: var(--primary) !important;
         }
         
+        [data-theme="dark"] .navbar-brand {
+            color: var(--primary) !important;
+        }
+        
         .nav-link {
             font-weight: 500;
             padding: 0.5rem 1rem !important;
             border-radius: 8px;
             margin: 0 0.25rem;
+            color: #64748b !important;
+            transition: all 0.2s ease;
+        }
+        
+        [data-theme="dark"] .nav-link {
+            color: #cbd5e1 !important;
         }
         
         .nav-link:hover {
             background: rgba(99, 102, 241, 0.1);
+            color: var(--primary) !important;
+        }
+        
+        [data-theme="dark"] .nav-link:hover {
+            background: rgba(99, 102, 241, 0.2);
             color: var(--primary) !important;
         }
         
@@ -146,14 +161,75 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            color: #64748b;
+            transition: all 0.2s ease;
         }
         
         [data-theme="dark"] .theme-toggle {
             border-color: #475569;
+            color: #cbd5e1;
         }
         
         .theme-toggle:hover {
             background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+        
+        /* Dropdown menu styling */
+        .dropdown-menu {
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        [data-theme="dark"] .dropdown-menu {
+            background-color: #1e293b;
+            border-color: #475569;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        [data-theme="dark"] .dropdown-item {
+            color: #cbd5e1;
+        }
+        
+        [data-theme="dark"] .dropdown-item:hover {
+            background-color: #334155;
+            color: #f1f5f9;
+        }
+        
+        [data-theme="dark"] .dropdown-divider {
+            border-color: #475569;
+        }
+        
+        /* Navbar toggler */
+        .navbar-toggler {
+            border: none;
+            color: #64748b;
+        }
+        
+        [data-theme="dark"] .navbar-toggler {
+            color: #cbd5e1;
+        }
+        
+        /* User name display */
+        .navbar .dropdown-toggle span {
+            color: inherit;
+        }
+        
+        [data-theme="dark"] .navbar .dropdown-toggle span {
+            color: #cbd5e1 !important;
+        }
+        
+        /* Button styling in navbar */
+        .navbar .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        
+        [data-theme="dark"] .navbar .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
         }
         
         .progress {
