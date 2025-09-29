@@ -58,6 +58,14 @@ function require_admin() {
     }
 }
 
+function require_student() {
+    require_login();
+    if ($_SESSION['user_role'] !== 'student') {
+        header('Location: ' . BASE_URL . 'index.php');
+        exit();
+    }
+}
+
 function log_activity($user_id, $action, $details = '') {
     global $pdo;
     $stmt = $pdo->prepare("INSERT INTO activity_logs (user_id, action, details, ip_address) VALUES (?, ?, ?, ?)");

@@ -295,6 +295,66 @@ include '../includes/header.php';
                                       placeholder="Tell us about yourself..."><?php echo htmlspecialchars($student['bio']); ?></textarea>
                         </div>
                         
+                        <!-- Quick Course Enrollment -->
+                        <div class="card border-0 bg-light mt-4 mb-4">
+                            <div class="card-body">
+                                <h6 class="text-primary mb-3">
+                                    <i class="fas fa-plus-circle"></i> Quick Course Enrollment
+                                </h6>
+                                <p class="text-muted small mb-3">Browse and enroll in available courses directly from your profile.</p>
+                                
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <a href="course-catalog.php" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-search me-1"></i>Browse Course Catalog
+                                    </a>
+                                    <a href="courses.php" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-list me-1"></i>My Enrolled Courses
+                                    </a>
+                                    
+                                    <?php
+                                    // Get a few recommended courses (not enrolled)
+                                    $rec_stmt = $pdo->prepare("
+                                        SELECT c.* FROM courses c 
+                                        WHERE c.status = 'active' 
+                                        AND c.department = ? 
+                                        AND c.id NOT IN (
+                                            SELECT ce.course_id FROM course_enrollments ce 
+                                            WHERE ce.student_id = ? AND ce.status = 'enrolled'
+                                        )
+                                        ORDER BY c.created_at DESC 
+                                        LIMIT 3
+                                    ");
+                                    $rec_stmt->execute([$student['department'], $student['id']]);
+                                    $recommended_courses = $rec_stmt->fetchAll();
+                                    ?>
+                                    
+                                    <?php if (!empty($recommended_courses)): ?>
+                                        <div class="dropdown">
+                                            <button class="btn btn-outline-success btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                <i class="fas fa-star me-1"></i>Recommended (<?php echo count($recommended_courses); ?>)
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <?php foreach ($recommended_courses as $rec_course): ?>
+                                                    <li>
+                                                        <a class="dropdown-item d-flex justify-content-between align-items-center" 
+                                                           href="course-catalog.php?search=<?php echo urlencode($rec_course['course_code']); ?>">
+                                                            <span>
+                                                                <strong><?php echo htmlspecialchars($rec_course['course_code']); ?></strong><br>
+                                                                <small class="text-muted"><?php echo htmlspecialchars(substr($rec_course['course_name'], 0, 30)); ?>...</small>
+                                                            </span>
+                                                            <span class="badge bg-primary"><?php echo $rec_course['credits']; ?> credits</span>
+                                                        </a>
+                                                    </li>
+                                                <?php endforeach; ?>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item text-center text-primary" href="course-catalog.php">View All Courses</a></li>
+                                            </ul>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </div>
+                        
                         <!-- Emergency Contact -->
                         <h6 class="text-primary mb-3 mt-4">
                             <i class="fas fa-phone-alt"></i> Emergency Contact

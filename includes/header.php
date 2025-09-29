@@ -350,15 +350,47 @@
                         
                         <?php if ($_SESSION['user_role'] === 'student'): ?>
                             <li class="nav-item">
+                                <a class="nav-link" href="<?php echo BASE_URL; ?>student/courses.php">
+                                    <i class="fas fa-book me-1"></i>My Courses
+                                </a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link" href="<?php echo BASE_URL; ?>student/profile.php">
                                     <i class="fas fa-user me-1"></i>Profile
                                 </a>
                             </li>
                         <?php else: ?>
                             <li class="nav-item">
+                                <a class="nav-link" href="<?php echo BASE_URL; ?>admin/profile.php">
+                                    <i class="fas fa-user-shield me-1"></i>Admin Profile
+                                </a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link" href="<?php echo BASE_URL; ?>admin/students.php">
                                     <i class="fas fa-users me-1"></i>Students
                                 </a>
+                            </li>
+                            
+                            <!-- Academic Management Dropdown -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="academicDropdown" role="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-graduation-cap me-1"></i>Academic
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="<?php echo BASE_URL; ?>admin/courses.php">
+                                        <i class="fas fa-book me-2"></i>Course Management
+                                    </a></li>
+                                    <li><a class="dropdown-item" href="<?php echo BASE_URL; ?>admin/assignments.php">
+                                        <i class="fas fa-clipboard-list me-2"></i>Assignments
+                                    </a></li>
+                                    <li><a class="dropdown-item" href="<?php echo BASE_URL; ?>admin/attendance.php">
+                                        <i class="fas fa-calendar-check me-2"></i>Attendance
+                                    </a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="<?php echo BASE_URL; ?>admin/grades.php">
+                                        <i class="fas fa-chart-line me-2"></i>Grade Reports
+                                    </a></li>
+                                </ul>
                             </li>
                         <?php endif; ?>
                         
@@ -386,7 +418,7 @@
                                 </div>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" href="<?php echo BASE_URL . 'student/profile.php'; ?>">
+                                <li><a class="dropdown-item" href="<?php echo BASE_URL . ($_SESSION['user_role'] === 'student' ? 'student/profile.php' : 'admin/profile.php'); ?>">
                                     <i class="fas fa-user me-2"></i>Profile
                                 </a></li>
                                 <li><hr class="dropdown-divider"></li>
