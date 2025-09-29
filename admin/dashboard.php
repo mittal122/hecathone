@@ -122,10 +122,6 @@ include '../includes/header.php';
                     <p class="text-muted mb-0">Avg GPA</p>
                 </div>
             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
     <!-- Quick Actions & Recent Activity -->
@@ -188,8 +184,8 @@ include '../includes/header.php';
                 <div class="card-body">
                     <h6 class="card-title mb-3">Course Distribution</h6>
                     <?php if (!empty($course_distribution)): ?>
-                        <div class="mb-3">
-                            <canvas id="courseChart" height="200"></canvas>
+                        <div class="mb-3" style="height: 200px;">
+                            <canvas id="courseChart"></canvas>
                         </div>
                         <div class="course-list">
                             <?php 
@@ -236,8 +232,6 @@ include '../includes/header.php';
     </div>
 </div>
 
-<?php include '../includes/footer.php'; ?>
-
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Course Distribution Chart
@@ -252,19 +246,35 @@ document.addEventListener('DOMContentLoaded', function() {
                 data: {
                     labels: courseData.map(item => item.course_name || 'Unknown'),
                     datasets: [{
-                        data: courseData.map(item => item.student_count || 0),
+                        data: courseData.map(item => parseInt(item.student_count) || 0),
                         backgroundColor: ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ef4444'],
-                        borderWidth: 0
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { display: false }
-                    }
+                        legend: { 
+                            display: false 
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.parsed + ' students';
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
                 }
             });
+        } else {
+            // Show message if no data
+            courseChartElement.style.display = 'none';
+            const parent = courseChartElement.parentElement;
+            parent.innerHTML = '<div class="text-center text-muted py-4"><i class="fas fa-chart-pie fa-2x mb-2"></i><p>No course data available</p></div>';
         }
     }
 });
