@@ -310,7 +310,7 @@
                                 </div>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" href="<?php echo BASE_URL . ($_SESSION['user_role'] === 'admin' ? 'admin' : 'student') . '/profile.php'; ?>">
+                                <li><a class="dropdown-item" href="<?php echo BASE_URL . 'student/profile.php'; ?>">
                                     <i class="fas fa-user me-2"></i>Profile
                                 </a></li>
                                 <li><hr class="dropdown-divider"></li>
@@ -357,13 +357,6 @@
             ?>
         <?php endif; ?>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <!-- SweetAlert2 -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.all.min.js"></script>
-
     <script>
         // Theme toggle functionality
         function toggleTheme() {
@@ -380,9 +373,13 @@
             }
             
             // Save theme preference via AJAX
-            $.post('<?php echo $_SERVER['PHP_SELF']; ?>', {
-                action: 'toggle_theme'
-            });
+            fetch('<?php echo BASE_URL; ?>api/toggle-theme.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ theme: newTheme })
+            }).catch(error => console.error('Theme save error:', error));
         }
         
         // Initialize theme icon on page load
